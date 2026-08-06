@@ -1,0 +1,1 @@
+-I"D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include" -I"D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/src" -I"D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/extlibs/headers/vulkan" -isystem "D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/extlibs/headers/glad/include"

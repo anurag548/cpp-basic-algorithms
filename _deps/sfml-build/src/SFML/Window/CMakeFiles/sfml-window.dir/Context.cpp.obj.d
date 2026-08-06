@@ -1,0 +1,35 @@
+_deps/sfml-build/src/SFML/Window/CMakeFiles/sfml-window.dir/Context.cpp.obj: \
+ D:\dev\projects\personal\cpp-basic-algorithms\_deps\sfml-src\src\SFML\Window\Context.cpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/Window/Context.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/Window/Export.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/Config.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/Window/GlResource.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/System/NonCopyable.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/System/Export.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/Window/ContextSettings.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/src/SFML/Window/GlContext.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/System/ThreadLocalPtr.hpp \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/System/ThreadLocal.hpp \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/cstdlib \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/c++config.h \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/os_defines.h \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32/bits/cpu_defines.h \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/pstl/pstl_config.h \
+ D:/dev/packages/msys2/ucrt64/include/stdlib.h \
+ D:/dev/packages/msys2/ucrt64/include/corecrt.h \
+ D:/dev/packages/msys2/ucrt64/include/_mingw.h \
+ D:/dev/packages/msys2/ucrt64/include/_mingw_mac.h \
+ D:/dev/packages/msys2/ucrt64/include/_mingw_secapi.h \
+ D:/dev/packages/msys2/ucrt64/include/vadefs.h \
+ D:/dev/packages/msys2/ucrt64/include/corecrt_wstdlib.h \
+ D:/dev/packages/msys2/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/limits.h \
+ D:/dev/packages/msys2/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/syslimits.h \
+ D:/dev/packages/msys2/ucrt64/include/limits.h \
+ D:/dev/packages/msys2/ucrt64/include/crtdefs.h \
+ D:/dev/packages/msys2/ucrt64/include/sec_api/stdlib_s.h \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/stdlib.h \
+ D:/dev/packages/msys2/ucrt64/include/malloc.h \
+ D:/dev/packages/msys2/ucrt64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/mm_malloc.h \
+ D:/dev/packages/msys2/ucrt64/include/errno.h \
+ D:/dev/packages/msys2/ucrt64/include/c++/16.1.0/bits/std_abs.h \
+ D:/dev/projects/personal/cpp-basic-algorithms/_deps/sfml-src/include/SFML/System/ThreadLocalPtr.inl

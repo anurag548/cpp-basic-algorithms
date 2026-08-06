@@ -1,0 +1,12 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+D:/dev/projects/personal/cpp-basic-algorithms/build/_deps/sfml-build/src/SFML/Audio/sfml-audio.rc
+winresrc.h
+D:/dev/projects/personal/cpp-basic-algorithms/build/_deps/sfml-build/src/SFML/Audio/winresrc.h
+

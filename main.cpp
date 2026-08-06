@@ -1,13 +1,13 @@
+#include <algorithm>
+#include <chrono>
+#include <iomanip>
 #include <iostream>
-#include <vector>
 #include <random>
 #include <thread>
-#include <algorithm>
-#include <iomanip>
-#include <chrono>
+#include <vector>
+#include <SFML/Graphics.hpp>
 
 using namespace std;
-
 
 int random_number(const int max) {
     static random_device rd;
@@ -16,47 +16,51 @@ int random_number(const int max) {
     return dist(gen);
 }
 
-vector<int> generate_random(int array_len = 5,const int max = 20) {
+vector<int> generate_random(int array_len = 10, const int max = 90) {
     vector<int> v;
-    v.reserve(15);
+    v.reserve(array_len);
     for (int i = 0; i < array_len; ++i) {
         v.push_back(random_number(max));
     }
     return v;
 }
 
-
 class SortingAlgorithm {
-    void visualize_bars(const vector<int>& v, int current_i = -1, int min_j = -1) {
-        cout << "\x1b[2J\x1b[h";
-
-        int max_val = *max_element(v.begin(), v.end());
-
-        for (int row = max_val; row > 0; --row) {
-            for (int i = 0; i < v.size(); ++i) {
-                if (v[i] >= row) {
-                    if (i == current_i || i == min_j) {
-                        cout << "\x1b[31m██ \x1b[0m";
-                    }
-                    else {
-                        cout << "██ ";
-                    }
-                } else {
-                    cout << "   ";
-                }
+private:
+    bool draw_bars(sf::RenderWindow& window, const vector<int>& v, int current_i = -1, int compared_i = -1) {
+        sf::Event event;
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed) {
+                window.close();
+                return false;
             }
-            cout << "\n";
         }
 
-        for (int i:v) {
-            cout << setfill('0') << setw(2) << i << " ";
+        window.clear(sf::Color(20, 20, 20));
+
+        const int max_val = max(1, *max_element(v.begin(), v.end()));
+        const float usable_width = 800.f;
+        const float bar_width = max(12.f, usable_width / static_cast<float>(max(1, static_cast<int>(v.size()))) - 8.f);
+        const float x_offset = 40.f;
+        const float height_scale = 500.f / static_cast<float>(max_val);
+
+        for (size_t i = 0; i < v.size(); ++i) {
+            const float bar_height = static_cast<float>(v[i]) * height_scale;
+            sf::RectangleShape bar(sf::Vector2f(bar_width, bar_height));
+            bar.setPosition(x_offset + i * (bar_width + 8.f), 560.f - bar_height);
+            bar.setFillColor((i == current_i || i == compared_i) ? sf::Color::Red : sf::Color::Cyan);
+            bar.setOutlineColor(sf::Color::White);
+            bar.setOutlineThickness(1.f);
+            window.draw(bar);
         }
-        cout << "\n---------------------------------------------------\n";
-        this_thread::sleep_for(chrono::milliseconds(150));
+
+        window.display();
+        this_thread::sleep_for(chrono::milliseconds(80));
+        return true;
     }
 
-    static void merge(vector<int> &v, const int low, const int mid, const int high) {
-       vector<int> temp_vector;
+    static void merge(vector<int>& v, const int low, const int mid, const int high) {
+        vector<int> temp_vector;
         int left = low;
         int right = mid + 1;
         while (left <= mid && right <= high) {
@@ -79,112 +83,94 @@ class SortingAlgorithm {
             right++;
         }
 
-        for (int i = low; i <= high; i++) {
-            v[i] = temp_vector[i-low];
+        for (int i = low; i <= high; ++i) {
+            v[i] = temp_vector[i - low];
         }
     }
 
-    int find_partition(vector<int> &v, const int low, const int high) {
-        int left = low;
-        int pivot = v[low];
-        for (int i = low + 1; i <= high; i++) {
-            if (v[i] < pivot) {
-                swap(v[left], v[i]);
-                left += 1;
-            }
-        }
-        swap(pivot, v[left]);
-        return left;
-    }
-
-    int partition(vector<int> &v, const int low, const int high) {
+    int partition(vector<int>& v, const int low, const int high) {
         int start = low;
         int end = high;
         int pivot = v[low];
         while (start < end) {
-            while (v[start] <= pivot) {
-                start++;
+            while (start < end && v[start] <= pivot) {
+                ++start;
             }
-            while (v[end] > pivot) {
-                end--;
+            while (start < end && v[end] > pivot) {
+                --end;
             }
 
-            if (start<end) {
+            if (start < end) {
                 swap(v[start], v[end]);
             }
         }
         swap(v[low], v[end]);
-        cout << "Partition from "<< low <<" to " << high << endl;
-        print_vector(v);
-        cout << endl;
         return end;
     }
 
-    void qs(vector<int> &v,const int low, const int high) {
-        if (low<high) {
+    void qs(vector<int>& v, const int low, const int high) {
+        if (low < high) {
             const int partition_index = partition(v, low, high);
-            cout << "Partition Index "<< partition_index  << endl;
             qs(v, low, partition_index - 1);
             qs(v, partition_index + 1, high);
         }
     }
 
 public:
-    void print_vector(const vector<int> v) {
-        for (auto &i: v) {
-            cout << i << " ";
+    void print_vector(const vector<int>& v) {
+        for (const auto& i : v) {
+            cout << i << ' ';
         }
+        cout << '\n';
     }
 
-    void selection_sort(vector<int> v) {
-        for (int i = 0; i < v.size(); ++i) {
-            int min = i;
-            for (int j = i + 1; j < v.size(); ++j) {
-                visualize_bars(v, i, j);
+    void selection_sort(vector<int>& v) {
+        for (size_t i = 0; i < v.size(); ++i) {
+            size_t min = i;
+            for (size_t j = i + 1; j < v.size(); ++j) {
                 if (v[j] < v[min]) {
                     min = j;
                 }
             }
             swap(v[i], v[min]);
-            visualize_bars(v,i,min);
         }
-
-        visualize_bars(v);
     }
 
-    void bubble_sort(vector<int> v) {
-        const unsigned long array_size = v.size();
-        for (int i = 0; i < array_size; i++) {
-            for (int j= 0; j < array_size - i - 1; j++) {
-                visualize_bars(v,j,j+1);
-                if (v[j] > v[j+1]) {
-                    swap(v[j], v[j+1]);
-                    visualize_bars(v,j,j+1);
+    void bubble_sort_visual(sf::RenderWindow& window, vector<int>& v) {
+        const size_t array_size = v.size();
+        for (size_t i = 0; i < array_size; ++i) {
+            for (size_t j = 0; j + 1 < array_size - i; ++j) {
+                if (!draw_bars(window, v, static_cast<int>(j), static_cast<int>(j + 1))) {
+                    return;
+                }
+                if (v[j] > v[j + 1]) {
+                    swap(v[j], v[j + 1]);
+                    if (!draw_bars(window, v, static_cast<int>(j), static_cast<int>(j + 1))) {
+                        return;
+                    }
                 }
             }
         }
-        visualize_bars(v);
+        draw_bars(window, v);
     }
 
     void insertion_sort(vector<int> v) {
-        const unsigned long array_size = v.size();
-
-        for (int i = 1; i < array_size; i++) {
+        const size_t array_size = v.size();
+        for (size_t i = 1; i < array_size; ++i) {
             const int temp = v[i];
-            int j = i - 1;
-            while (j>=0 && v[j] > temp) {
-                v[j+1] = v[j];
-                j--;
+            int j = static_cast<int>(i) - 1;
+            while (j >= 0 && v[j] > temp) {
+                v[j + 1] = v[j];
+                --j;
             }
-            v[j+1] = temp;
-            cout << i << "pass ";
+            v[j + 1] = temp;
+            cout << i << " pass ";
             print_vector(v);
-            cout << endl;
         }
         print_vector(v);
     }
 
-    void merge_sort(vector<int> &v,const int low,const int high) {
+    void merge_sort(vector<int>& v, const int low, const int high) {
         if (low >= high) {
             return;
         }
@@ -195,18 +181,50 @@ public:
     }
 
     void quick_sort(vector<int> v) {
-        qs(v, 0, v.size() - 1);
+        qs(v, 0, static_cast<int>(v.size()) - 1);
         print_vector(v);
     }
-
 };
 
 int main() {
-    vector<int> v = generate_random(5, 20);
+    sf::RenderWindow window(sf::VideoMode(900, 600), "Sorter Visualization", sf::Style::Titlebar | sf::Style::Close);
+    window.setFramerateLimit(60);
 
-    SortingAlgorithm sorter = SortingAlgorithm();
-    sorter.print_vector(v);
-    cout << endl;
-    sorter.quick_sort(v);
+    vector<int> values = generate_random(10, 90);
+    SortingAlgorithm sorter;
+
+    cout << "Initial values: ";
+    sorter.print_vector(values);
+
+    sorter.bubble_sort_visual(window, values);
+
+    while (window.isOpen()) {
+        sf::Event event;
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed) {
+                window.close();
+            }
+        }
+
+        window.clear(sf::Color(20, 20, 20));
+        const int max_val = max(1, *max_element(values.begin(), values.end()));
+        const float usable_width = 800.f;
+        const float bar_width = max(12.f, usable_width / static_cast<float>(max(1, static_cast<int>(values.size()))) - 8.f);
+        const float x_offset = 40.f;
+        const float height_scale = 500.f / static_cast<float>(max_val);
+
+        for (size_t i = 0; i < values.size(); ++i) {
+            const float bar_height = static_cast<float>(values[i]) * height_scale;
+            sf::RectangleShape bar(sf::Vector2f(bar_width, bar_height));
+            bar.setPosition(x_offset + i * (bar_width + 8.f), 560.f - bar_height);
+            bar.setFillColor(sf::Color::Green);
+            bar.setOutlineColor(sf::Color::White);
+            bar.setOutlineThickness(1.f);
+            window.draw(bar);
+        }
+
+        window.display();
+    }
+
     return 0;
 }
